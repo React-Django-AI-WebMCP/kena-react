@@ -9,6 +9,7 @@ from rest_framework import serializers, viewsets, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.request import Request
+from django.conf import settings
 from django.shortcuts import get_object_or_404
 
 from .models import Project, Task, TimeEntry, Attendee
@@ -129,7 +130,7 @@ class WeekBubbleView(APIView):
         if request.user.is_authenticated and getattr(request.user, "id", None) is not None:
             employee_id = str(request.user.id)
         else:
-            employee_id = "a4b01a4c-bb3d-4c1a-94a0-5d8f1704f001"
+            employee_id = settings.CALENDAR_ANONYMOUS_EMPLOYEE_ID
         data = {
             "week_day_data": week_day_data,
             "total_clocked_hours": round(total_clocked, 2),
