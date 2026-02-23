@@ -1,4 +1,4 @@
-import { format, parse, addMinutes } from 'date-fns';
+import { format, addMinutes } from 'date-fns';
 
 /** Format date for date input YYYY-MM-DD */
 export const toDateInputValue = (d: Date): string => format(d, 'yyyy-MM-dd');
@@ -6,10 +6,11 @@ export const toDateInputValue = (d: Date): string => format(d, 'yyyy-MM-dd');
 /** Format time for time input HH:mm */
 export const toTimeInputValue = (d: Date): string => format(d, 'HH:mm');
 
-/** Parse date + time strings (YYYY-MM-DD, HH:mm) to Date in UTC */
+/** Parse date + time strings (YYYY-MM-DD, HH:mm) as local time; returns Date for that moment. */
 export const parseDateAndTime = (dateStr: string, timeStr: string): Date => {
-  const combined = `${dateStr}T${timeStr}:00.000Z`;
-  return new Date(combined);
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const [hour, min] = timeStr.split(':').map(Number);
+  return new Date(y ?? 0, (m ?? 1) - 1, d ?? 1, hour ?? 0, min ?? 0, 0, 0);
 };
 
 /** Total hours between start and end (decimal) */

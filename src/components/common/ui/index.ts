@@ -17,3 +17,12 @@ export {
   SelectItem,
 } from './select';
 export { Switch } from './switch';
+export {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetBody,
+  SheetFooter,
+  SheetClose,
+} from './sheet';

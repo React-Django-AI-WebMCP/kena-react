@@ -79,3 +79,9 @@ REST_FRAMEWORK = {
 }
 
 CORS_ALLOW_ALL_ORIGINS = DEBUG
+
+# Calendar API: placeholder employee_id when user is not authenticated (dev/test; Catalog §3.1)
+CALENDAR_ANONYMOUS_EMPLOYEE_ID = os.environ.get(
+    "CALENDAR_ANONYMOUS_EMPLOYEE_ID",
+    "a4b01a4c-bb3d-4c1a-94a0-5d8f1704f001",
+)
