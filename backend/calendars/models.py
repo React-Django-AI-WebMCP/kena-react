@@ -1,5 +1,10 @@
 """
 Models for calendar APIs. Shapes follow API Mock Data Catalog.
+
+Calendar view story: no schema changes; GET log-entries and week-bubble use existing models.
+Delete time entry story: no schema changes; DELETE uses TimeEntry id only (Catalog §4.3).
+List view story: no schema changes; uses existing log-entries and projects (Catalog §3.2, §3.3).
+Drag-and-drop story: no schema changes; move/resize use PUT update (Catalog §4.2).
 """
 import uuid
 from django.db import models

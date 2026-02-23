@@ -13,10 +13,11 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Optional: create a superuser and seed data via admin at `/admin/`.
+Optional: create a superuser and seed sample projects/tasks so the frontend dropdowns have data:
 
 ```bash
 python manage.py createsuperuser
+python manage.py seed_calendar   # creates sample project + tasks (idempotent)
 ```
 
 ## API (from API Mock Data Catalog)

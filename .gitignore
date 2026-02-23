@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Logs and cache
+*.log
+npm-debug.log*
+.npm
+.vite/
+*.tsbuildinfo
+
+# Editor and OS
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+*.sublime-*
+
+# Optional: keep package-lock.json committed for reproducible installs
+# (omit the line below if you want to track it)
+# package-lock.json

@@ -73,4 +73,65 @@ class UpdateTimeEntrySerializer(serializers.Serializer):
         return attrs
 
 
+# ----- GET /api/calendar/week-bubble (Catalog §3.1) -----
+
+class WeekBubbleDaySerializer(serializers.Serializer):
+    day = serializers.CharField()
+    date = serializers.DateField(format="%Y-%m-%d")
+    variant = serializers.ChoiceField(
+        choices=["default", "today", "finished", "inProgress", "unfinished", "holiday"]
+    )
+    daily_clocked_hours = serializers.FloatField()
+
+
+class WeekBubbleResponseSerializer(serializers.Serializer):
+    week_day_data = WeekBubbleDaySerializer(many=True)
+    total_clocked_hours = serializers.FloatField()
+    employee_id = serializers.UUIDField()
+
+
+# ----- GET /api/calendar/log-entries?date= (Catalog §3.3) -----
+
+class LogEntryTaskSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+
+
+class LogEntryItemSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    description = serializers.CharField()
+    start_time = serializers.DateTimeField(format="iso-8601")
+    end_time = serializers.DateTimeField(format="iso-8601")
+    time_entry_id = serializers.UUIDField()
+    overlap_message = serializers.CharField(allow_null=True)
+    is_billable = serializers.BooleanField()
+    task = LogEntryTaskSerializer()
+
+
+class LogEntriesProjectSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+    client_name = serializers.CharField()
+    icon_color = serializers.CharField()
+    background_color = serializers.CharField()
+    is_billable = serializers.BooleanField()
+    tasks = serializers.ListField(child=LogEntryTaskSerializer())
+    total_minutes = serializers.IntegerField()
+    total_hours = serializers.FloatField()
+    log_entries = LogEntryItemSerializer(many=True)
+
+
+class LogEntriesDaySerializer(serializers.Serializer):
+    day = serializers.DateField(format="%Y-%m-%d")
+    total_minutes = serializers.IntegerField()
+    total_hours = serializers.FloatField()
+    overlap_message = serializers.CharField(allow_null=True)
+    projects = LogEntriesProjectSerializer(many=True)
+
+
+class LogEntriesResponseSerializer(serializers.Serializer):
+    week_total_hours = serializers.FloatField()
+    days = LogEntriesDaySerializer(many=True)
+
+
 # ----- Create/Update response (Catalog §4.1) — payload built in views -----
