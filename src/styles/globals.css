@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --text-primary: #191919;
+  --text-secondary: #525252;
+  --text-tertiary: #737373;
+  --text-brand: #2563eb;
+  --text-alerts-error: #dc2626;
+  --text-danger: #b91c1c;
+  --background-primary: #ffffff;
+  --background-secondary: #f5f5f5;
+  --background-tertiary: #e5e5e5;
+  --background-brand: #eff6ff;
+  --border-primary: #e5e5e5;
+  --border-secondary: #d4d4d4;
+  --border-tertiary: #a3a3a3;
+  --icon-primary: #525252;
+  --icon-secondary: #737373;
+  --focusRing-primary: #2563eb;
+}
+
+@layer base {
+  body {
+    @apply bg-background-primary text-text-primary text-t10_body_2 antialiased;
+  }
+}
